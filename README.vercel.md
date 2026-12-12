@@ -1,16 +1,19 @@
-﻿# Vercel deploy (static, no backend)
+﻿# Vercel Deploy (Full-Stack: Static Frontend + Serverless API)
 
-This project is configured for a **static/frontend-only** Vercel deployment.
+This project is configured for **full-stack Vercel deployment**:
+- Static frontend served from `public/` (`outputDirectory: "public"` in `vercel.json`)
+- Express backend routes (`/api/*`) served via Vercel Serverless Function (`api/index.js` -> `server/index.js`)
 
 ## Deploy
-1. Push this folder to GitHub (or use Vercel CLI).
-2. In Vercel: **Add New Project** → import the repo.
-3. Framework preset: **Other**.
-4. Build command: *(none)*
-5. Output directory: `public` (also set in `vercel.json`)
-6. Deploy.
+1. Push this repository to GitHub.
+2. In Vercel: **Add New Project** -> import the `AuraDrive` repo.
+3. Framework preset: **Other** (auto-detected from `vercel.json`).
+4. Optional Environment Variables (for persistent Supabase storage):
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+5. Deploy.
 
 ## Notes
-- This deploys the static site only (no API/backend).
-- Pages that depend on `/api/*` (fleet data loading, booking submission, contact/newsletter forms, login/register, dashboards/admin actions) will not work without a backend.
-- The `server/` folder is leftover local backend code and is not used by the Vercel static deploy.
+- Without Supabase environment variables, the API uses the built-in in-memory demo store (seeded vehicles and demo admin `admin@auradrive.ma` / `admin123`), which resets between serverless cold starts.
+- Configure Supabase environment variables in Vercel Project Settings for persistent bookings, users, and fleet changes.

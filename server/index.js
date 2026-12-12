@@ -368,14 +368,22 @@ pages.forEach(p => {
   app.get('/' + p, (req, res) => res.sendFile(path.join(__dirname, '..', 'public', p + '.html')));
 });
 
+app.use('/api/*', (req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`AURA DRIVE running on http://localhost:${PORT}`);
-  console.log(`Supabase: ${useSupabase() ? 'connected' : 'not configured (using in-memory store)'}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`AURA DRIVE running on http://localhost:${PORT}`);
+    console.log(`Supabase: ${useSupabase() ? 'connected' : 'not configured (using in-memory store)'}`);
+  });
+}
+
+module.exports = app;
 
 
 
