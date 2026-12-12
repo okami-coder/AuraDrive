@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA DRIVE administration — manage vehicles, reservations, customers, and performance.">
+  <title>Admin Dashboard | AURA DRIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container-wide">
+      <div class="nav-bar">
+        <a class="brand" href="/index.html" aria-label="AURA DRIVE home">AURA<span>DRIVE</span><i class="brand-mark"></i></a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/index.html">Home</a><a href="/fleet.html">Collection</a><a href="/services.html">Services</a><a href="/about.html">Maison</a><a href="/contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-login" href="/admin.html">Admin</a>
+          <a class="btn btn-primary nav-cta" href="/fleet.html">View Site</a>
+        </div>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav">
+    <a data-nav href="/index.html">Home</a><a data-nav href="/fleet.html">Collection</a><a data-nav href="/services.html">Services</a><a data-nav href="/about.html">Maison</a><a data-nav href="/contact.html">Contact</a>
+    <div class="mobile-nav-actions"><a class="btn btn-primary" href="/index.html">View Site</a><a class="btn btn-outline mobile-secondary" id="mobileAuthLink" href="/admin.html">Admin</a></div>
+  </div>
+
+  <main id="adminPage">
+    <section class="dash-hero">
+      <div class="container">
+        <div class="dash-hero-inner">
+          <div>
+            <p class="dash-welcome">Administration</p>
+            <p class="section-label"><span>Admin Dashboard</span></p>
+            <h1 class="section-heading">Control the <em>experience.</em></h1>
+          </div>
+          <button class="btn btn-primary" id="addVehicleBtn" type="button">Add Vehicle</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="dash-layout">
+        <aside class="dash-sidebar">
+          <div class="dash-user">
+            <div class="dash-avatar" id="dashAvatar">A</div>
+            <div class="dash-user-name" id="dashUserName">Admin</div>
+            <div class="dash-user-email" id="dashUserEmail">—</div>
+          </div>
+          <nav class="dash-nav" aria-label="Admin navigation">
+            <button class="active" data-panel="overview">
+              <svg viewBox="0 0 24 24" stroke-width="1.4"><path d="M3 3h8v8H3zM13 3h8v8h-8zM13 13h8v8h-8zM3 13h8v8H3z"/></svg>
+              Overview
+            </button>
+            <button data-panel="reservations">
+              <svg viewBox="0 0 24 24" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+              Reservations
+            </button>
+            <button data-panel="vehicles">
+              <svg viewBox="0 0 24 24" stroke-width="1.4"><path d="M5 17h-.8A1.2 1.2 0 013 15.8V13l1.6-4.2A2 2 0 016.5 7.5h11a2 2 0 011.9 1.3L21 13v2.8a1.2 1.2 0 01-1.2 1.2H19"/><path d="M8 17h8"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>
+              Vehicles
+            </button>
+            <button data-panel="customers">
+              <svg viewBox="0 0 24 24" stroke-width="1.4"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Customers
+            </button>
+            <div class="nav-divider"></div>
+            <button id="logoutBtn" class="logout-btn">
+              <svg viewBox="0 0 24 24" stroke-width="1.4"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              Sign Out
+            </button>
+          </nav>
+        </aside>
+
+        <div class="dash-main">
+          <!-- Overview -->
+          <div class="dash-panel active" id="panel-overview">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Overview</h2>
+                <p class="panel-sub">Key performance indicators at a glance.</p>
+              </div>
+            </div>
+
+            <div class="stat-cards">
+              <div class="stat-card">
+                <span class="stat-label">Total Vehicles</span>
+                <div class="stat-value" id="adminStatVehicles">0</div>
+                <p class="stat-meta" id="adminStatAvailable">—</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Active Reservations</span>
+                <div class="stat-value gold" id="adminStatActive">0</div>
+                <p class="stat-meta">Pending &amp; confirmed</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Revenue</span>
+                <div class="stat-value" id="adminStatRevenue" style="font-size:26px; padding-top:6px;">0 MAD</div>
+                <p class="stat-meta">Non-cancelled bookings</p>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Customers</span>
+                <div class="stat-value" id="adminStatCustomers">0</div>
+                <p class="stat-meta">Registered accounts</p>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h3>Revenue Overview</h3>
+                <span style="font-size:12px; color:#7f7c77;">Last 6 months</span>
+              </div>
+              <div id="revenueChart" style="min-height:240px;"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h3>Recent Reservations</h3>
+                <button class="table-action" onclick="document.querySelector('[data-panel=\'reservations\']').click()">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Client</th>
+                      <th>Vehicle</th>
+                      <th>Dates</th>
+                      <th>Pickup</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminRecentReservations"></tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="adminRecentEmpty" style="display:none;">No reservations yet.</div>
+            </div>
+          </div>
+
+          <!-- Reservations -->
+          <div class="dash-panel" id="panel-reservations">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Reservations</h2>
+                <p class="panel-sub">Manage and update all booking requests.</p>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Client</th>
+                      <th>Vehicle</th>
+                      <th>Dates</th>
+                      <th>Pickup</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminReservationsBody"></tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="adminReservationsEmpty" style="display:none;">No reservations found.</div>
+            </div>
+          </div>
+
+          <!-- Vehicles -->
+          <div class="dash-panel" id="panel-vehicles">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Vehicles</h2>
+                <p class="panel-sub">Manage the fleet inventory and availability.</p>
+              </div>
+              <button class="btn btn-ghost-gold btn-sm" type="button" onclick="document.getElementById('addVehicleBtn').click()">Add Vehicle</button>
+            </div>
+            <div class="panel-card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Vehicle</th>
+                      <th>Category</th>
+                      <th>Daily Rate</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminVehiclesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customers -->
+          <div class="dash-panel" id="panel-customers">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customers</h2>
+                <p class="panel-sub">Registered client accounts.</p>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Role</th>
+                      <th>Joined</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminCustomersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vehicle Modal -->
+  <div class="modal" id="vehicleModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="vehicleModalTitle" style="width:min(860px,100%);">
+      <button class="modal-close" id="vehicleModalClose" aria-label="Close">&times;</button>
+      <p class="section-label"><span>Fleet Management</span></p>
+      <h2 class="modal-title" id="vehicleModalTitle">Add New Vehicle</h2>
+      <p class="modal-sub">Complete the details below to add or update a vehicle in the fleet.</p>
+      <form id="vehicleForm" novalidate>
+        <input type="hidden" name="vehicle_id">
+        <div class="form-row">
+          <div class="form-group"><label for="vBrand">Brand *</label><input type="text" id="vBrand" name="brand" required placeholder="e.g. Mercedes-Benz"></div>
+          <div class="form-group"><label for="vModel">Model *</label><input type="text" id="vModel" name="model" required placeholder="e.g. S 580"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vCategory">Category *</label>
+            <select id="vCategory" name="category">
+              <option value="Luxury Sedans">Luxury Sedans</option>
+              <option value="Sports Cars">Sports Cars</option>
+              <option value="SUVs">SUVs</option>
+              <option value="Supercars">Supercars</option>
+              <option value="Electric Vehicles">Electric Vehicles</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="vPrice">Daily Price (MAD) *</label><input type="number" id="vPrice" name="price_mad" required min="0" placeholder="3500"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vTransmission">Transmission</label>
+            <select id="vTransmission" name="transmission"><option>Automatic</option><option>Manual</option><option>PDK Automatic</option></select>
+          </div>
+          <div class="form-group">
+            <label for="vFuel">Fuel</label>
+            <select id="vFuel" name="fuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="vSeats">Seats</label><input type="number" id="vSeats" name="seats" min="1" max="9" value="4"></div>
+          <div class="form-group"><label for="vYear">Year</label><input type="number" id="vYear" name="year" min="2000" max="2035" value="2024"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vStatus">Status</label>
+            <select id="vStatus" name="status"><option value="available">Available</option><option value="reserved">Reserved</option></select>
+          </div>
+          <div class="form-group">
+            <label for="vImage">Image URL</label>
+            <input type="url" id="vImage" name="image" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vDescription">Description</label>
+          <textarea id="vDescription" name="description" placeholder="Short luxury description of the vehicle..." style="min-height:90px;"></textarea>
+        </div>
+        <label class="form-check" style="margin-top:8px;">
+          <input type="checkbox" id="vFeatured" name="featured">
+          <span>Feature this vehicle on the homepage</span>
+        </label>
+        <div style="display:flex; gap:14px; align-items:center; margin-top:24px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Save Vehicle</button>
+          <p class="form-feedback" id="vehicleFormFeedback" aria-live="polite" style="margin:0;"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:10px;">
+        <p class="footer-copy">&copy; <span id="footerYear"></span> AURA DRIVE. Administration.</p>
+        <div class="footer-bottom-links">
+          <a href="/index.html">View Website</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>
+

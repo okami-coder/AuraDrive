@@ -1,0 +1,481 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA DRIVE - Premium luxury car rental in Morocco. A curated automotive collection for journeys that deserve distinction.">
+  <title>AURA DRIVE | Luxury Car Rental in Morocco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container-wide">
+      <div class="nav-bar">
+        <a class="brand" href="/index.html" aria-label="AURA DRIVE home">AURA<span>DRIVE</span><i class="brand-mark"></i></a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/index.html">Home</a>
+          <a href="/fleet.html">Collection</a>
+          <a href="/services.html">Services</a>
+          <a href="/about.html">Maison</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-login" href="/login.html">Sign In</a>
+          <a class="btn btn-primary nav-cta" href="/fleet.html">Reserve</a>
+        </div>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a data-nav href="/index.html">Home</a>
+    <a data-nav href="/fleet.html">Collection</a>
+    <a data-nav href="/services.html">Services</a>
+    <a data-nav href="/about.html">Maison</a>
+    <a data-nav href="/contact.html">Contact</a>
+    <div class="mobile-nav-actions">
+      <a class="btn btn-primary" href="/fleet.html">Reserve a Car</a>
+      <a class="btn btn-outline mobile-secondary" id="mobileAuthLink" href="/login.html">Sign In / Register</a>
+    </div>
+  </div>
+
+  <!-- Hero: editorial split -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <p class="hero-eyebrow reveal">Morocco / Private Mobility</p>
+      <h1 class="hero-title">
+        <span class="line">THE ROAD</span>
+        <span class="line line-gold">IS YOURS.</span>
+      </h1>
+      <p class="hero-sub reveal">AURA DRIVE curates exceptional automobiles for people who move with intention. From Casablanca to Marrakech, every rental is composed as an experience.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-primary" href="/fleet.html">Explore Collection</a>
+        <a class="btn btn-outline" href="/contact.html">Private Enquiry</a>
+      </div>
+      <div class="hero-scroll">
+        <span class="scroll-line"></span>
+        <span>Scroll</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1800&auto=format&fit=crop" alt="Black Porsche sports car in dramatic light" fetchpriority="high">
+      <div class="hero-overlay"></div>
+      <div style="position:absolute; right:28px; bottom:28px; z-index:2; text-align:right; font-family:var(--display); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#d8d5cf;">
+        <span style="display:block; color:var(--gold-soft); margin-bottom:8px;">AURA DRIVE / 2026</span>
+        <span>Luxury car rental</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Bar -->
+  <div class="booking-bar">
+    <div class="container-wide">
+      <form class="booking-panel" id="bookingSearchForm">
+        <div class="booking-field">
+          <label for="searchLocation">Pickup Location</label>
+          <select id="searchLocation" name="location">
+            <option value="">Select a location</option>
+            <option value="Casablanca - Mohammed V Airport">Casablanca - Mohammed V Airport</option>
+            <option value="Casablanca - City Center">Casablanca - City Center</option>
+            <option value="Marrakech - Menara Airport">Marrakech - Menara Airport</option>
+            <option value="Marrakech - City Center">Marrakech - City Center</option>
+            <option value="Rabat - Salé Airport">Rabat - Salé Airport</option>
+            <option value="Tangier - Ibn Battouta Airport">Tangier - Ibn Battouta Airport</option>
+            <option value="Agadir - Al Massira Airport">Agadir - Al Massira Airport</option>
+          </select>
+        </div>
+        <div class="booking-field">
+          <label for="searchPickup">Pickup Date</label>
+          <input type="date" id="searchPickup" name="pickup">
+        </div>
+        <div class="booking-field">
+          <label for="searchReturn">Return Date</label>
+          <input type="date" id="searchReturn" name="return">
+        </div>
+        <div class="booking-field">
+          <label for="searchPickupTime">Pickup Time</label>
+          <input type="time" id="searchPickupTime" name="pickupTime" value="10:00">
+        </div>
+        <div class="booking-field">
+          <label for="searchCategory">Vehicle Category</label>
+          <select id="searchCategory" name="category">
+            <option value="">All Categories</option>
+            <option value="Luxury Sedans">Luxury Sedans</option>
+            <option value="Sports Cars">Sports Cars</option>
+            <option value="SUVs">SUVs</option>
+            <option value="Supercars">Supercars</option>
+            <option value="Electric Vehicles">Electric Vehicles</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary booking-submit">Check Availability</button>
+      </form>
+      <p class="booking-note"><span>+</span> Door-to-door delivery available across Morocco's major cities and airports.</p>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="container">
+      <div class="trust-strip-inner">
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 17.3 8 11.7 4 7.8 9.5 7z"/></svg>
+          <div><strong>Curated collection</strong><span>Prestige vehicles, maintained without compromise.</span></div>
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><strong>24/7 concierge</strong><span>A responsive team, before and during your journey.</span></div>
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+          <div><strong>Insured &amp; prepared</strong><span>Every handover is precise, discreet, and secure.</span></div>
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 10c0 7-9 11-9 11S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong>Morocco-wide delivery</strong><span>Airports, hotels, villas, and private addresses.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Vehicles -->
+  <section class="section section-dark" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label"><span>The Collection</span></p>
+          <h2 class="section-heading">Selected machines.<br><em>Distinct presence.</em></h2>
+          <p class="section-desc">A tight edit of performance, comfort, and design. Each vehicle is chosen for the way it feels on the road — and the impression it leaves.</p>
+        </div>
+        <div class="section-header-right">
+          <a class="btn btn-ghost-gold" href="/fleet.html">View full collection</a>
+        </div>
+      </div>
+      <div class="vehicles-grid" id="featuredVehicles">
+        <div class="vehicle-card" aria-hidden="true"><div class="vehicle-card-media" style="background:#151515;"></div><div class="vehicle-card-body" style="min-height:140px;"></div></div>
+        <div class="vehicle-card" aria-hidden="true"><div class="vehicle-card-media" style="background:#151515;"></div><div class="vehicle-card-body" style="min-height:140px;"></div></div>
+        <div class="vehicle-card" aria-hidden="true"><div class="vehicle-card-media" style="background:#151515;"></div><div class="vehicle-card-body" style="min-height:140px;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement band -->
+  <section class="section-lux" style="padding:72px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: auto 1fr; gap:40px; align-items:end;">
+        <div style="font-family:var(--display); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);">AURA / 001</div>
+        <p style="font-family:var(--display); font-size:clamp(1.8rem,4.2vw,3.8rem); line-height:1.05; letter-spacing:-.04em; color:#e8e5df; max-width:1180px;">Luxury is not noise. <span style="color:#7f7c77;">It’s the calm confidence of the right car, at the right moment, with every detail handled.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section section-dark" id="categories">
+    <div class="container-wide">
+      <div class="section-header">
+        <div>
+          <p class="section-label"><span>Browse by Category</span></p>
+          <h2 class="section-heading">Choose your <em>character.</em></h2>
+          <p class="section-desc">From composed sedans to unapologetic supercars — the collection is built around moods, not just categories.</p>
+        </div>
+      </div>
+      <div class="categories-grid">
+        <a class="category-card" href="/fleet.html?category=Luxury%20Sedans" data-category="Luxury Sedans">
+          <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1200&auto=format&fit=crop" alt="Luxury sedan" loading="lazy">
+          <div class="category-card-overlay"></div>
+          <div class="category-card-content">
+            <span class="category-count" data-count>-</span>
+            <h3 class="category-name">Luxury Sedans</h3>
+            <span class="category-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="/fleet.html?category=Sports%20Cars" data-category="Sports Cars">
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=900&auto=format&fit=crop" alt="Sports car" loading="lazy">
+          <div class="category-card-overlay"></div>
+          <div class="category-card-content">
+            <span class="category-count" data-count>-</span>
+            <h3 class="category-name">Sports Cars</h3>
+            <span class="category-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="/fleet.html?category=SUVs" data-category="SUVs">
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=900&auto=format&fit=crop" alt="Luxury SUV" loading="lazy">
+          <div class="category-card-overlay"></div>
+          <div class="category-card-content">
+            <span class="category-count" data-count>-</span>
+            <h3 class="category-name">Premium SUVs</h3>
+            <span class="category-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="/fleet.html?category=Supercars" data-category="Supercars">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=900&auto=format&fit=crop" alt="Supercar" loading="lazy">
+          <div class="category-card-overlay"></div>
+          <div class="category-card-content">
+            <span class="category-count" data-count>-</span>
+            <h3 class="category-name">Supercars</h3>
+            <span class="category-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="/fleet.html?category=Electric%20Vehicles" data-category="Electric Vehicles">
+          <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=900&auto=format&fit=crop" alt="Electric luxury car" loading="lazy">
+          <div class="category-card-overlay"></div>
+          <div class="category-card-content">
+            <span class="category-count" data-count>-</span>
+            <h3 class="category-name">Electric</h3>
+            <span class="category-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- Why Choose -->
+  <section class="section section-lux">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-intro">
+          <p class="section-label"><span>Why Aura Drive</span></p>
+          <h2 class="section-heading">A rental service<br><em>built like a maison.</em></h2>
+          <p class="section-desc">We treat mobility as a craft. The car, the timing, the handover, the support — every touchpoint is designed to feel calm, precise, and premium.</p>
+          <div class="why-signature">
+            <span class="signature-line"></span>
+            <span class="signature-text">The Aura Standard</span>
+          </div>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">
+            <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 17.3 8 11.7 4 7.8 9.5 7z"/></svg></div>
+            <h3>Curated, not crowded</h3>
+            <p>A focused fleet of vehicles that meet a higher standard of condition, presence, and performance.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg></div>
+            <h3>Discreet &amp; secure</h3>
+            <p>Transparent terms, full insurance, and a service that respects your time and privacy.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Effortless by design</h3>
+            <p>From request to handover, the process is fast, clear, and handled with care.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 11-9 11S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3>Wherever you land</h3>
+            <p>Casablanca, Marrakech, Rabat, Tangier, Agadir — your car arrives where your journey begins.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience-split">
+    <div class="experience-media">
+      <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=1600&auto=format&fit=crop" alt="Luxury car on a scenic road" loading="lazy">
+      <div class="experience-media-overlay"></div>
+      <div class="experience-media-caption">
+        <span class="caption-label">Morocco, in motion</span>
+        <span class="caption-value">Made to be felt.</span>
+      </div>
+    </div>
+    <div class="experience-content">
+      <p class="section-label"><span>The Experience</span></p>
+      <h2 class="section-heading">Designed for the<br><em>long way round.</em></h2>
+      <p class="section-desc">Some cars get you there. The right one changes the whole journey. We handle the details so you can focus on the drive — the sound, the road, the arrival.</p>
+      <div class="experience-points">
+        <div class="experience-point"><span class="experience-point-marker"></span><div><h4>Prepared to a standard</h4><p>Clean, inspected, and delivered ready — every time.</p></div></div>
+        <div class="experience-point"><span class="experience-point-marker"></span><div><h4>Flexible, human service</h4><p>Plans change. We adapt quickly, without friction.</p></div></div>
+        <div class="experience-point"><span class="experience-point-marker"></span><div><h4>Support that travels</h4><p>A real team available when you need it, wherever you are.</p></div></div>
+      </div>
+      <a class="btn btn-primary" href="/fleet.html">Reserve your drive</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+
+  <!-- Signature strip -->
+  <section class="section-charcoal" style="padding:44px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="container signature-strip-grid" style="display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:24px; align-items:start;">
+      <div><p style="font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">01 / Curation</p><p style="font-size:14px;line-height:1.9;color:#b8b5af;">A focused fleet chosen for design, performance, and presence.</p></div>
+      <div><p style="font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">02 / Precision</p><p style="font-size:14px;line-height:1.9;color:#b8b5af;">Clean handovers, clear terms, and details handled before you ask.</p></div>
+      <div><p style="font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">03 / Discretion</p><p style="font-size:14px;line-height:1.9;color:#b8b5af;">Private, calm service for business, travel, and personal moments.</p></div>
+      <div><p style="font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">04 / Morocco</p><p style="font-size:14px;line-height:1.9;color:#b8b5af;">From airports to riads, your car meets you where the journey starts.</p></div>
+    </div>
+  </section>
+  <section class="section section-dark" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label"><span>Services</span></p>
+          <h2 class="section-heading">Beyond the keys.<br><em>A complete service.</em></h2>
+          <p class="section-desc">Tailored options for travel, business, events, and extended stays — delivered with the same precision.</p>
+        </div>
+        <div class="section-header-right">
+          <a class="btn btn-ghost-gold" href="/services.html">All services</a>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 100 10 5 5 0 000-10zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+          <h3>Chauffeur</h3>
+          <p>Professional, discreet drivers for business, evenings, and effortless transfers.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 11-9 11S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Airport delivery</h3>
+          <p>Your vehicle waiting at the terminal or your hotel door, on your schedule.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+          <h3>Long-term</h3>
+          <p>Flexible monthly arrangements with preferential rates and dedicated support.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.8 8.6a4.5 4.5 0 00-7.8-3L12 6.6l-1-1a4.5 4.5 0 00-7.8 3c0 1.5.6 2.8 1.5 3.7L12 20l7.3-7.7c.9-.9 1.5-2.2 1.5-3.7z"/></svg></div>
+          <h3>Weddings &amp; events</h3>
+          <p>Statement arrivals for the moments that deserve an unforgettable entrance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-lux">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label"><span>How It Works</span></p>
+          <h2 class="section-heading">Three steps.<br><em>Zero friction.</em></h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Choose</h3>
+          <p>Select the vehicle that fits your journey, your style, and your schedule.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Reserve</h3>
+          <p>Send a request in minutes. Our concierge confirms the details promptly.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Drive</h3>
+          <p>We deliver, you arrive. The rest of the story happens on the road.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label"><span>Client Words</span></p>
+          <h2 class="section-heading">Trusted by those<br><em>who notice details.</em></h2>
+        </div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="quote-mark">“</div>
+          <p>Impeccable service from start to finish. The car was delivered to our hotel in Marrakech in perfect condition — the whole experience felt effortless.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">Y</div>
+            <div><span class="author-name">Youssef El Amrani</span><span class="author-meta">Business travel, Casablanca</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="quote-mark">“</div>
+          <p>We booked a Range Rover for a weekend in Agadir. Professional, discreet, and exactly the level of quality you hope for but rarely get.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div><span class="author-name">Sarah Benjelloun</span><span class="author-meta">Weekend escape, Agadir</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section section-lux" style="border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="newsletter-layout">
+        <div>
+          <p class="section-label"><span>The Private List</span></p>
+          <h2 class="section-heading">Stay close to<br><em>the road.</em></h2>
+          <p class="section-desc">New arrivals, seasonal offers, and the occasional invitation — delivered with restraint.</p>
+        </div>
+        <div class="newsletter-form-wrap">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="form-row">
+              <div class="input-minimal"><input type="email" id="newsletterEmail" name="email" placeholder="Email address" aria-label="Email address" required></div>
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <p class="form-feedback" id="newsletterFeedback" aria-live="polite"></p>
+            <p class="newsletter-note">No noise. Unsubscribe anytime.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/index.html">AURA<span>DRIVE</span><i class="brand-mark"></i></a>
+          <p class="footer-about">A premium car rental house based in Morocco. Curated vehicles, precise service, and journeys designed to be remembered.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm11 1.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h3l1-4h-4V7a1 1 0 011-1h3V2h-3a5 5 0 00-5 5v3H6v4h3v8h4z"/></svg></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6 9H2v13h4V9zm-2-7a2 2 0 100 4 2 2 0 000-4zm18 13.5c0-3.6-1.9-6.5-5.5-6.5-1.8 0-3 .7-3.7 1.7V9H9v13h4v-6.5c0-1.7.8-2.8 2.3-2.8s2.2 1.1 2.2 2.8V22h4v-6.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about.html">Maison</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/fleet.html">Collection</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Collection</h4>
+          <ul>
+            <li><a href="/fleet.html?category=Luxury%20Sedans">Luxury Sedans</a></li>
+            <li><a href="/fleet.html?category=Sports%20Cars">Sports Cars</a></li>
+            <li><a href="/fleet.html?category=SUVs">Premium SUVs</a></li>
+            <li><a href="/fleet.html?category=Supercars">Supercars</a></li>
+            <li><a href="/fleet.html?category=Electric%20Vehicles">Electric</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 11-9 11S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>36 Boulevard d'Anfa,<br>Casablanca, Morocco</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.09 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.09 8a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.9z"/></svg><span><a href="tel:+212522000000">+212 5 22 00 00 00</a></span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 6l9 7 9-7"/><rect x="3" y="5" width="18" height="14" rx="1"/></svg><span><a href="mailto:concierge@auradrive.ma">concierge@auradrive.ma</a></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="footerYear"></span> AURA DRIVE. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/contact.html">Privacy Policy</a>
+          <a href="/contact.html">Terms of Service</a>
+          <a href="/contact.html">Rental Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>
+
